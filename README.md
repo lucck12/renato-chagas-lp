@@ -83,3 +83,18 @@ src/content/*.json       conteúdo editável
 src/config/site.ts       adapta o conteúdo para os componentes
 src/components/          seções da página
 ```
+
+## Hospedar na Hostinger (publicação automática)
+O robô `.github/workflows/deploy-hostinger.yml` gera o site e envia para a Hostinger por FTP
+a cada mudança no `main` (inclusive as feitas pelo painel `/admin`).
+1. hPanel → *Arquivos → Contas FTP*: anote host, usuário e senha (pasta de envio: `public_html`).
+2. GitHub → *Settings → Secrets and variables → Actions → New repository secret*:
+   `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
+3. GitHub → *Actions → Publicar na Hostinger → Run workflow* para o primeiro envio.
+4. hPanel → *Segurança → SSL*: ative o SSL e "forçar HTTPS". O `public/.htaccess` cuida dos
+   cabeçalhos de segurança e do cache.
+5. Troque o endereço em *SEO → Endereço do site* (`src/content/seo.json`) e em `public/admin/config.yml`
+   (`site_url`/`display_url`) pelo domínio novo.
+
+O login do painel `/admin` continua usando o provedor OAuth do site na Netlify
+(`site_domain: reanateam.netlify.app` em `config.yml`), então mantenha esse site da Netlify existindo.

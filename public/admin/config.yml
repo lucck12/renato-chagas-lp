@@ -9,6 +9,8 @@
 backend:
   name: github
   repo: lucck12/renato-chagas-lp
+  # login pelo GitHub usando o provedor OAuth do site na Netlify (funciona com o site hospedado em outro lugar)
+  site_domain: reanateam.netlify.app
   branch: main
   commit_messages:
     update: 'Painel: atualiza {{slug}}'
