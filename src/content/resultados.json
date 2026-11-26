@@ -1,0 +1,52 @@
+{
+  "itens": [
+    {
+      "aluno": "Juliana M.",
+      "tempo": "16 semanas",
+      "objetivo": "Emagrecimento com manutenção de massa magra",
+      "destaque": "−9 kg",
+      "fotoAntes": "",
+      "fotoDepois": ""
+    },
+    {
+      "aluno": "Rafael S.",
+      "tempo": "24 semanas",
+      "objetivo": "Hipertrofia e ganho de força",
+      "destaque": "+6 kg",
+      "fotoAntes": "",
+      "fotoDepois": ""
+    },
+    {
+      "aluno": "Patrícia L.",
+      "tempo": "12 semanas",
+      "objetivo": "Definição e estética",
+      "destaque": "−6 cm cintura",
+      "fotoAntes": "",
+      "fotoDepois": ""
+    },
+    {
+      "aluno": "Marcos A.",
+      "tempo": "20 semanas",
+      "objetivo": "Emagrecimento e condicionamento",
+      "destaque": "−12 kg",
+      "fotoAntes": "",
+      "fotoDepois": ""
+    },
+    {
+      "aluno": "Camila R.",
+      "tempo": "24 semanas",
+      "objetivo": "Hipertrofia de membros inferiores",
+      "destaque": "+4 kg",
+      "fotoAntes": "",
+      "fotoDepois": ""
+    },
+    {
+      "aluno": "Diego F.",
+      "tempo": "16 semanas",
+      "objetivo": "Recomposição corporal",
+      "destaque": "−7% gordura",
+      "fotoAntes": "",
+      "fotoDepois": ""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "hero": {
+    "selo": "Consultoria online de musculação",
+    "tituloLinha1": "Treino com",
+    "tituloLinha2": "método.",
+    "tituloDestaque": "Evolução",
+    "tituloLinha4": "de verdade.",
+    "subtitulo": "Planejamento individual para **emagrecimento, hipertrofia e estética**, com acompanhamento 100% do início ao fim. Você treina sabendo o que fazer, e o treino muda quando você evolui.",
+    "botao": "Quero começar agora"
+  },
+  "sobre": {
+    "apresentacao": "Renato é **bacharel em Educação Física** e trabalha como personal trainer e professor, com foco em **emagrecimento, hipertrofia e estética**. A consultoria online foi pensada para quem quer treinar com planejamento individual e acompanhamento de perto, onde estiver.",
+    "historia": "[História e trajetória do Renato: como começou na musculação, por que escolheu a profissão e o que aprendeu em sala de aula e na academia. Três ou quatro frases, no tom dele.]",
+    "filosofia": "[Filosofia de trabalho em uma frase, nas palavras do Renato.]"
+  },
+  "ctaFinal": {
+    "titulo": "O próximo treino pode ser o primeiro do seu plano.",
+    "texto": "Conte seu objetivo em poucas linhas. O Renato responde pelo WhatsApp e explica como começar."
+  },
+  "pagamento": "[formas aceitas, como Pix, cartão e parcelamento. Confirmar.]"
+}

@@ -1,0 +1,168 @@
+# Painel de edição da landing page (Decap CMS).
+# Acesse em https://SEU-DOMINIO/admin
+#
+# Login: pelo GitHub, usando o provedor OAuth da Netlify.
+#   1. Repositório: lucck12/renato-chagas-lp (já configurado).
+#   2. Na Netlify: Site configuration > Access & security > OAuth > Install provider > GitHub
+#      (Client ID e Secret criados em github.com/settings/developers, callback https://api.netlify.com/auth/done).
+#   3. O Renato precisa de uma conta no GitHub com acesso de escrita ao repositório.
+backend:
+  name: github
+  repo: lucck12/renato-chagas-lp
+  branch: main
+  commit_messages:
+    update: 'Painel: atualiza {{slug}}'
+    uploadMedia: 'Painel: envia {{path}}'
+
+# Para testar no computador: rode "npx decap-server" e "npm run dev", e abra http://localhost:5173/admin/
+local_backend: true
+
+locale: pt
+site_url: https://SEU-DOMINIO.com.br
+display_url: https://SEU-DOMINIO.com.br
+logo_url: /favicon.svg
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: conteudo
+    label: Conteúdo do site
+    editor: { preview: false }
+    files:
+      # ─────────────────────────────── SEO
+      - name: seo
+        label: SEO (Google e redes sociais)
+        file: src/content/seo.json
+        fields:
+          - { name: title, label: Título da página (aparece no Google e na aba do navegador), widget: string, hint: 'Ideal: até 60 caracteres.' }
+          - { name: description, label: Descrição (aparece abaixo do título no Google), widget: text, hint: 'Ideal: entre 120 e 160 caracteres.' }
+          - { name: keywords, label: Palavras-chave, widget: string, hint: Separadas por vírgula. }
+          - { name: siteUrl, label: Endereço do site, widget: string, hint: 'Ex.: https://renatochagas.com.br (sem barra no final)' }
+          - { name: ogImage, label: 'Imagem de compartilhamento (WhatsApp, Instagram, Facebook)', widget: image, required: false, hint: 'Tamanho ideal: 1200 × 630 px.' }
+          - { name: cidade, label: Cidade (SEO local), widget: string, required: false, hint: 'Preencha se atende presencialmente em alguma cidade.' }
+          - { name: estado, label: Estado (sigla), widget: string, required: false }
+          - { name: indexar, label: Aparecer no Google, widget: boolean, default: true, hint: 'Desligue para esconder o site das buscas.' }
+
+      # ─────────────────────────────── Informações gerais
+      - name: geral
+        label: Informações gerais e contato
+        file: src/content/geral.json
+        fields:
+          - { name: whatsapp, label: 'WhatsApp (com DDI e DDD, só números)', widget: string, hint: 'Ex.: 5522988239051' }
+          - { name: whatsappExibicao, label: WhatsApp como aparece no site, widget: string, hint: 'Ex.: (22) 98823-9051' }
+          - { name: instagramUrl, label: Link do Instagram, widget: string }
+          - { name: instagramUsuario, label: Usuário do Instagram, widget: string }
+          - { name: nome, label: Nome, widget: string }
+          - { name: profissao, label: Profissão, widget: string }
+          - { name: formacao, label: Formação, widget: string }
+          - { name: especializacoes, label: Especializações, widget: list, field: { name: item, label: Especialização, widget: string } }
+          - { name: experiencia, label: Experiência, widget: string }
+          - { name: cref, label: Registro CREF, widget: string }
+          - { name: publicoAlvo, label: Público que atende, widget: string }
+          - name: planoRecomendado
+            label: Plano em destaque
+            widget: select
+            options:
+              - { label: Nenhum, value: nenhum }
+              - { label: Mensal, value: mensal }
+              - { label: Trimestral, value: trimestral }
+              - { label: Semestral, value: semestral }
+          - { name: conteudoDeExemplo, label: Mostrar avisos de "conteúdo de exemplo", widget: boolean, hint: 'Desligue quando os resultados e depoimentos forem todos reais.' }
+
+      # ─────────────────────────────── Textos
+      - name: textos
+        label: Textos da página
+        file: src/content/textos.json
+        fields:
+          - name: hero
+            label: Topo da página
+            widget: object
+            fields:
+              - { name: selo, label: Frase acima do título, widget: string }
+              - { name: tituloLinha1, label: 'Título: linha 1', widget: string }
+              - { name: tituloLinha2, label: 'Título: linha 2', widget: string }
+              - { name: tituloDestaque, label: 'Título: palavra em destaque amarelo', widget: string }
+              - { name: tituloLinha4, label: 'Título: linha 4', widget: string }
+              - { name: subtitulo, label: Texto de apoio, widget: text, hint: 'Use **duas estrelas** para negrito.' }
+              - { name: botao, label: Texto do botão principal, widget: string }
+          - name: sobre
+            label: Seção "Sobre"
+            widget: object
+            fields:
+              - { name: apresentacao, label: Apresentação, widget: text, hint: 'Use **duas estrelas** para negrito.' }
+              - { name: historia, label: História e trajetória, widget: text, hint: 'Deixe uma linha em branco para separar parágrafos.' }
+              - { name: filosofia, label: Frase de filosofia de trabalho, widget: string }
+          - name: ctaFinal
+            label: Chamada final
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: pagamento, label: Formas de pagamento (abaixo dos planos), widget: string }
+
+      # ─────────────────────────────── Resultados
+      - name: resultados
+        label: Resultados (antes e depois)
+        file: src/content/resultados.json
+        fields:
+          - name: itens
+            label: Resultados
+            label_singular: resultado
+            widget: list
+            summary: '{{fields.aluno}} · {{fields.tempo}}'
+            fields:
+              - { name: aluno, label: Nome do aluno (ou iniciais), widget: string, hint: 'Publique só com autorização do aluno.' }
+              - { name: tempo, label: Tempo de acompanhamento, widget: string, hint: 'Ex.: 16 semanas' }
+              - { name: objetivo, label: Objetivo alcançado, widget: string }
+              - { name: destaque, label: Número em destaque, widget: string, required: false, hint: 'Ex.: −9 kg' }
+              - { name: fotoAntes, label: Foto ANTES, widget: image, required: false, hint: 'Vertical (3:4). Sem foto, o site mostra uma ilustração.' }
+              - { name: fotoDepois, label: Foto DEPOIS, widget: image, required: false, hint: 'Vertical (3:4), mesmo enquadramento da foto de antes.' }
+
+      # ─────────────────────────────── Depoimentos
+      - name: depoimentos
+        label: Depoimentos
+        file: src/content/depoimentos.json
+        fields:
+          - name: itens
+            label: Depoimentos
+            label_singular: depoimento
+            widget: list
+            summary: '{{fields.nome}}'
+            fields:
+              - { name: texto, label: Depoimento, widget: text }
+              - { name: nome, label: Nome do aluno, widget: string }
+              - { name: detalhe, label: Objetivo e tempo, widget: string, hint: 'Ex.: Hipertrofia · 6 meses' }
+              - { name: foto, label: Foto do aluno, widget: image, required: false }
+
+      # ─────────────────────────────── Planos
+      - name: planos
+        label: Planos e valores
+        file: src/content/planos.json
+        fields:
+          - name: itens
+            label: Planos
+            label_singular: plano
+            widget: list
+            summary: '{{fields.nome}} · R$ {{fields.preco}}'
+            fields:
+              - { name: id, label: Código (sem espaço), widget: string, hint: 'Ex.: trimestral' }
+              - { name: nome, label: Nome, widget: string }
+              - { name: meses, label: Duração em meses, widget: number, value_type: int, min: 1 }
+              - { name: preco, label: Preço total (R$), widget: number, value_type: float, min: 0 }
+              - { name: duracao, label: Texto da duração, widget: string }
+              - { name: beneficios, label: Benefícios, widget: list, field: { name: item, label: Benefício, widget: string } }
+
+      # ─────────────────────────────── FAQ
+      - name: faq
+        label: Perguntas frequentes
+        file: src/content/faq.json
+        fields:
+          - name: itens
+            label: Perguntas
+            label_singular: pergunta
+            widget: list
+            summary: '{{fields.pergunta}}'
+            fields:
+              - { name: pergunta, label: Pergunta, widget: string }
+              - { name: resposta, label: Resposta, widget: text }

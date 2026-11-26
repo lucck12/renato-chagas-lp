@@ -1,0 +1,45 @@
+{
+  "itens": [
+    {
+      "id": "mensal",
+      "nome": "Mensal",
+      "meses": 1,
+      "preco": 150,
+      "duracao": "1 mês de consultoria",
+      "beneficios": [
+        "Avaliação inicial",
+        "Treino individualizado",
+        "Acompanhamento 100%",
+        "[Forma de acompanhamento: confirmar]"
+      ]
+    },
+    {
+      "id": "trimestral",
+      "nome": "Trimestral",
+      "meses": 3,
+      "preco": 400,
+      "duracao": "3 meses de consultoria",
+      "beneficios": [
+        "Avaliação inicial",
+        "Treino individualizado",
+        "Acompanhamento 100%",
+        "Reavaliação e ajustes no período",
+        "[Forma de acompanhamento: confirmar]"
+      ]
+    },
+    {
+      "id": "semestral",
+      "nome": "Semestral",
+      "meses": 6,
+      "preco": 750,
+      "duracao": "6 meses de consultoria",
+      "beneficios": [
+        "Avaliação inicial",
+        "Treino individualizado",
+        "Acompanhamento 100%",
+        "Reavaliação e ajustes no período",
+        "[Forma de acompanhamento: confirmar]"
+      ]
+    }
+  ]
+}
