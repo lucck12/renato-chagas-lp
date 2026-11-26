@@ -8,17 +8,14 @@ import { compressImage, type NewResult, type ResultRow } from '../lib/resultsSto
  * Abre em seusite.com.br/#admin. Visitantes não veem nenhum botão ou link para ela.
  */
 export function AdminGate() {
-  const { store } = useResults()
   const [open, setOpen] = useState(false)
-  const [signed, setSigned] = useState(false)
 
   useEffect(() => {
     const sync = () => setOpen(window.location.hash === '#admin')
     sync()
     window.addEventListener('hashchange', sync)
-    void store.isSignedIn().then(setSigned)
     return () => window.removeEventListener('hashchange', sync)
-  }, [store])
+  }, [])
 
   const close = useCallback(() => {
     setOpen(false)
@@ -27,17 +24,7 @@ export function AdminGate() {
 
   return (
     <>
-      {signed && !open && (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="fixed z-40 flex items-center gap-2 border border-volt/50 bg-ink/90 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-volt backdrop-blur-sm transition-colors hover:bg-volt hover:text-ink"
-          style={{ left: 'calc(env(safe-area-inset-left, 0px) + 16px)', bottom: 'calc(env(safe-area-inset-bottom, 0px) + 84px)' }}
-        >
-          <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Admin
-        </button>
-      )}
-      {open && <AdminPanel onClose={close} onSignedChange={setSigned} />}
+      {open && <AdminPanel onClose={close} onSignedChange={() => {}} />}
     </>
   )
 }
@@ -47,7 +34,6 @@ function AdminPanel({ onClose, onSignedChange }: { onClose: () => void; onSigned
   const [signed, setSigned] = useState<boolean | null>(null)
 
   useEffect(() => {
-    void store.isSignedIn().then(setSigned)
     document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)

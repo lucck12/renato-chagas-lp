@@ -28,8 +28,8 @@ atualiza o site sozinha em cerca de 1 minuto.
 As meta tags, o JSON-LD, o `robots.txt` e o `sitemap.xml` são gerados no build a partir da aba SEO (`seo-plugin.ts`).
 
 ## Área do admin dentro da página (antes e depois)
-Abra `https://SEU-DOMINIO/#admin`. Não há botão visível para visitantes; depois do login aparece
-um botão discreto "Admin" no canto da tela, só para quem está logado.
+Abra `https://reanateam.netlify.app/#admin` (ou `seu-dominio/#admin`). Não existe nenhum botão
+de admin no site: a área só abre por esse endereço.
 
 Lá o Renato adiciona, edita, reordena, oculta e exclui resultados com fotos de antes e depois.
 As fotos são reduzidas no navegador (máx. 1200 px, WebP) e salvas no Supabase; a mudança aparece

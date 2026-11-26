@@ -60,10 +60,6 @@ export function Hero() {
 
           <GoldLines className="absolute bottom-[18%] left-0 w-[46%] lg:bottom-[10%] lg:left-[-8%] lg:w-[40%]" />
 
-          {/* selo à esquerda (celular) */}
-          <p className="hero-fade absolute left-5 top-[22%] z-10 max-w-[8rem] [text-shadow:0_1px_12px_#0B0B0A] text-[13px] font-medium leading-snug text-bone md:left-10 lg:hidden" style={{ animationDelay: '700ms' }}>
-            Bacharel em <strong className="font-bold text-volt">Educação Física</strong>
-          </p>
 
           <img
             src={photos.hero.src}
