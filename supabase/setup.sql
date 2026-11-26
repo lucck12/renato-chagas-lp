@@ -50,3 +50,12 @@ create policy "admin apaga fotos" on storage.objects
 --    Authentication > Users > Add user  (e-mail e senha do Renato)
 --    Authentication > Sign In / Providers > desligue "Allow new users to sign up"
 --    (assim ninguém além do admin consegue criar conta)
+
+-- ============================================================
+-- 4. Reforço (opcional, pode rodar a qualquer momento)
+-- Limita a pasta de fotos a imagens de até 5 MB.
+-- ============================================================
+update storage.buckets
+set file_size_limit = 5242880,
+    allowed_mime_types = array['image/webp', 'image/jpeg', 'image/png']
+where id = 'resultados';
