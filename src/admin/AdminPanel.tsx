@@ -24,16 +24,17 @@ export function AdminGate() {
 
   return (
     <>
-      {open && <AdminPanel onClose={close} onSignedChange={() => {}} />}
+      {open && <AdminPanel onClose={close} />}
     </>
   )
 }
 
-function AdminPanel({ onClose, onSignedChange }: { onClose: () => void; onSignedChange: (v: boolean) => void }) {
+function AdminPanel({ onClose }: { onClose: () => void }) {
   const { store } = useResults()
   const [signed, setSigned] = useState<boolean | null>(null)
 
   useEffect(() => {
+    void store.isSignedIn().then(setSigned)
     document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -43,10 +44,7 @@ function AdminPanel({ onClose, onSignedChange }: { onClose: () => void; onSigned
     }
   }, [store, onClose])
 
-  const update = (v: boolean) => {
-    setSigned(v)
-    onSignedChange(v)
-  }
+  const update = (v: boolean) => setSigned(v)
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Área do admin" className="fixed inset-0 z-[90] overflow-y-auto bg-ink text-bone">

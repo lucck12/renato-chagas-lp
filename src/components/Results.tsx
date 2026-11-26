@@ -135,8 +135,8 @@ function Pair({ t, big = false }: { t: Transformation; big?: boolean }) {
           <figcaption className={`absolute left-0 top-0 px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] ${k === 'after' ? 'bg-volt text-ink' : 'bg-ink text-bone'}`}>
             {k === 'before' ? 'Antes' : 'Depois'}
           </figcaption>
-          {k === 'after' && (
-            <span className="display absolute bottom-3 right-3 bg-ink px-2.5 py-1.5 text-[20px] leading-none text-volt">{t.metric}</span>
+          {k === 'after' && t.metric && (
+            <span className={`absolute bottom-2 right-2 max-w-[calc(100%-1rem)] bg-ink/85 px-2 py-1 font-mono font-medium uppercase leading-tight tracking-[0.08em] text-volt backdrop-blur-sm ${big ? 'text-[12px] sm:text-[13px]' : 'text-[10px] sm:text-[11px]'}`}>{t.metric}</span>
           )}
         </figure>
       ))}
