@@ -1,5 +1,5 @@
 # Painel de edição da landing page (Decap CMS).
-# Acesse em https://SEU-DOMINIO/admin
+# Acesse em https://reanateam.netlify.app/admin (troque quando tiver domínio próprio)
 #
 # Login: pelo GitHub, usando o provedor OAuth da Netlify.
 #   1. Repositório: lucck12/renato-chagas-lp (já configurado).
@@ -18,8 +18,8 @@ backend:
 local_backend: true
 
 locale: pt
-site_url: https://SEU-DOMINIO.com.br
-display_url: https://SEU-DOMINIO.com.br
+site_url: https://reanateam.netlify.app
+display_url: https://reanateam.netlify.app
 logo_url: /favicon.svg
 
 media_folder: public/images/uploads

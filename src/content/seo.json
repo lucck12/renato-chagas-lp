@@ -2,9 +2,9 @@
   "title": "Renato Chagas | Consultoria Online de Musculação",
   "description": "Consultoria online de musculação com Renato Chagas, bacharel em Educação Física. Treino individualizado para emagrecimento, hipertrofia e estética, com acompanhamento 100%. Planos mensal, trimestral e semestral.",
   "keywords": "consultoria online de musculação, personal trainer online, treino para emagrecimento, treino de hipertrofia, Renato Chagas, Renateam",
-  "siteUrl": "https://[SEU-DOMINIO].com.br",
+  "siteUrl": "https://reanateam.netlify.app",
   "ogImage": "/images/og-image.jpg",
   "cidade": "",
   "estado": "RJ",
-  "indexar": true
+  "indexar": false
 }
