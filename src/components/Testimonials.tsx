@@ -38,7 +38,7 @@ export function Testimonials() {
   }
 
   return (
-    <section aria-labelledby="depoimentos-title" className="overflow-hidden bg-bone py-24 text-ink md:py-32">
+    <section aria-labelledby="depoimentos-title" className="overflow-hidden bg-bone py-16 text-ink md:py-28">
       <div className="wrap">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHead
@@ -65,7 +65,7 @@ export function Testimonials() {
         ref={track}
         data-reveal-group
         aria-label="Depoimentos de alunos"
-        className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scroll-padding-inline:20px] [scrollbar-width:none] md:mx-auto md:grid md:max-w-site md:grid-cols-2 md:gap-0 md:overflow-visible md:px-10 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+        className="mt-8 md:mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scroll-padding-inline:20px] [scrollbar-width:none] md:mx-auto md:grid md:max-w-site md:grid-cols-2 md:gap-0 md:overflow-visible md:px-10 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
       >
         {testimonials.map((t, i) => (
           <li

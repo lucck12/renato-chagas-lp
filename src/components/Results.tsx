@@ -40,7 +40,7 @@ export function Results() {
   }, [])
 
   return (
-    <section id="resultados" aria-labelledby="resultados-title" className="bg-ink-800 py-24 md:py-32">
+    <section id="resultados" aria-labelledby="resultados-title" className="bg-ink-800 py-16 md:py-28">
       <div className="wrap">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHead
@@ -70,7 +70,7 @@ export function Results() {
         role="region"
         aria-roledescription="carrossel"
         aria-label="Galeria de antes e depois"
-        className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-8 md:mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ paddingInline: 'max(20px, calc((100vw - 1240px) / 2 + 40px))', scrollPaddingInline: 'max(20px, calc((100vw - 1240px) / 2 + 40px))' }}
       >
         {transformations.map((t, i) => (

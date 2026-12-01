@@ -29,7 +29,7 @@ export function FinalCta() {
 
   return (
     <section id="contato" aria-labelledby="cta-title" className="relative overflow-hidden bg-volt text-ink">
-      <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:items-center">
+      <div className="wrap grid gap-10 py-16 md:py-28 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <p data-reveal className="eyebrow flex items-center gap-3">
             <span className="h-px w-8 bg-ink" aria-hidden="true" />

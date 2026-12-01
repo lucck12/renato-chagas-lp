@@ -157,7 +157,6 @@ export const navItems = [
   { id: 'resultados', label: 'Resultados' },
   { id: 'metodo', label: 'Método' },
   { id: 'sobre', label: 'Sobre' },
-  { id: 'acompanhamento', label: 'Acompanhamento' },
   { id: 'planos', label: 'Planos' },
   { id: 'faq', label: 'FAQ' },
 ]

@@ -9,10 +9,6 @@
       "resposta": "[Resposta a confirmar: aplicativo, PDF, WhatsApp ou outro canal.]"
     },
     {
-      "pergunta": "O treinamento é individualizado?",
-      "resposta": "Sim. O planejamento é feito a partir das informações da sua avaliação, e não a partir de um modelo pronto."
-    },
-    {
       "pergunta": "Posso treinar em casa?",
       "resposta": "[Resposta a confirmar: se a consultoria atende treinos em casa e com quais equipamentos.]"
     },
@@ -21,16 +17,8 @@
       "resposta": "A sua experiência faz parte da avaliação inicial, e o treino é planejado de acordo com o seu nível. [Confirmar se atende iniciantes.]"
     },
     {
-      "pergunta": "Como funciona o acompanhamento?",
-      "resposta": "O acompanhamento é 100%: sua evolução é acompanhada durante todo o plano e o treino é reavaliado e ajustado conforme os resultados. [Detalhar frequência de contato e canal.]"
-    },
-    {
       "pergunta": "Como são feitos os pagamentos?",
       "resposta": "[Resposta a confirmar: formas de pagamento aceitas e opções de parcelamento.]"
-    },
-    {
-      "pergunta": "A consultoria inclui acompanhamento nutricional?",
-      "resposta": "[Resposta a confirmar. Observação: a prescrição de dieta é atribuição do nutricionista.]"
     }
   ]
 }

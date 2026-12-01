@@ -7,7 +7,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   const base = useId()
   return (
-    <section id="faq" aria-labelledby="faq-title" className="border-t border-bone/10 bg-ink-800 py-24 md:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="border-t border-bone/10 bg-ink-800 py-16 md:py-28">
       <div className="wrap grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">

@@ -93,8 +93,6 @@ collections:
             widget: object
             fields:
               - { name: apresentacao, label: Apresentação, widget: text, hint: 'Use **duas estrelas** para negrito.' }
-              - { name: historia, label: História e trajetória, widget: text, hint: 'Deixe uma linha em branco para separar parágrafos.' }
-              - { name: filosofia, label: Frase de filosofia de trabalho, widget: string }
           - name: ctaFinal
             label: Chamada final
             widget: object

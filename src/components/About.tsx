@@ -8,20 +8,19 @@ export function About() {
     { k: 'Especializações', v: professional.specialties.join(', ') },
     { k: 'Experiência', v: professional.experience },
     { k: 'Registro', v: professional.cref },
-    { k: 'Atende', v: professional.audience },
   ]
 
   return (
-    <section id="sobre" aria-labelledby="sobre-title" className="relative overflow-hidden py-24 md:py-32">
+    <section id="sobre" aria-labelledby="sobre-title" className="relative overflow-hidden py-16 md:py-28">
       <span
         aria-hidden="true"
         className="display pointer-events-none absolute -right-6 top-10 select-none text-[28vw] leading-none text-bone/[0.025] lg:text-[22vw]"
       >
         RC
       </span>
-      <div className="wrap relative grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div className="wrap relative grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div data-reveal className="relative self-start lg:col-span-5">
-          <div className="group relative mx-auto aspect-square w-full max-w-[420px] overflow-hidden bg-ink-700">
+          <div className="group relative mx-auto aspect-square w-full max-w-[300px] md:max-w-[420px] overflow-hidden bg-ink-700">
             <Photo
               src={photos.about.src}
               alt={photos.about.alt}
@@ -43,22 +42,13 @@ export function About() {
             Renato <span className="text-volt">Chagas</span>
           </h2>
 
-          <div data-reveal className="mt-8 space-y-5 text-[17px] leading-relaxed text-bone-muted">
-            {[textos.sobre.apresentacao, ...textos.sobre.historia.split(/\n\s*\n/)].filter(Boolean).map((par, i) => (
-              <p key={i}><Rich>{par}</Rich></p>
-            ))}
+          <div data-reveal className="mt-6 space-y-5 text-[16.5px] leading-relaxed text-bone-muted">
+            <p><Rich>{textos.sobre.apresentacao}</Rich></p>
           </div>
 
-          <figure data-reveal className="mt-10 border-l-2 border-volt pl-6">
-            <blockquote className="display text-[clamp(1.5rem,2.8vw,2.1rem)] normal-case leading-[1.05] [font-stretch:80%]">
-              <Fill>{textos.sobre.filosofia}</Fill>
-            </blockquote>
-            <figcaption className="eyebrow mt-4 text-bone-dim">{professional.name}</figcaption>
-          </figure>
-
-          <dl data-reveal-group className="mt-12 grid border-t border-bone/10 sm:grid-cols-2">
+          <dl data-reveal-group className="mt-8 grid border-t border-bone/10 sm:grid-cols-2">
             {facts.map((f) => (
-              <div key={f.k} className="border-b border-bone/10 py-4 sm:pr-6 sm:last:col-span-2">
+              <div key={f.k} className="border-b border-bone/10 py-4 sm:pr-6">
                 <dt className="eyebrow text-bone-dim">{f.k}</dt>
                 <dd className="mt-1.5 text-[15.5px] font-medium text-bone"><Fill>{f.v}</Fill></dd>
               </div>
@@ -69,7 +59,7 @@ export function About() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-10 inline-flex items-center gap-3 text-[15px] font-semibold"
+            className="group mt-8 inline-flex items-center gap-3 text-[15px] font-semibold"
           >
             <span className="grid h-11 w-11 place-items-center border border-bone/20 transition-colors group-hover:border-volt group-hover:bg-volt group-hover:text-ink">
               <Instagram className="h-5 w-5" aria-hidden="true" />

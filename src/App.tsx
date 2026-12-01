@@ -3,9 +3,7 @@ import { Hero } from './components/Hero'
 import { Results } from './components/Results'
 import { Testimonials } from './components/Testimonials'
 import { Method } from './components/Method'
-import { Differentials } from './components/Differentials'
 import { About } from './components/About'
-import { Tracking } from './components/Tracking'
 import { Plans } from './components/Plans'
 import { Faq } from './components/Faq'
 import { FinalCta } from './components/FinalCta'
@@ -28,9 +26,7 @@ export default function App() {
         <Results />
         <Testimonials />
         <Method />
-        <Differentials />
         <About />
-        <Tracking />
         <Plans />
         <Faq />
         <FinalCta />
